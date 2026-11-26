@@ -1,0 +1,97 @@
+{
+  "simbolo": "ADAUSDT",
+  "version_modelo": "ADAUSDT-LSTM16-A-20261126",
+  "entrenado": "2026-11-26T16:55:31+00:00",
+  "dispositivo": "CPU",
+  "velas": 2708,
+  "desde": "2019-06-28",
+  "hasta": "2026-11-25",
+  "particiones": {
+    "TR": 1881,
+    "VA": 403,
+    "TE": 403
+  },
+  "limites": {
+    "TR_fin_objetivo": "2024-09-10",
+    "VA_inicio_objetivo": "2024-09-11",
+    "VA_fin_objetivo": "2025-10-18",
+    "TE_inicio_objetivo": "2025-10-19"
+  },
+  "VA": {
+    "cero": {
+      "MAE": 0.036221,
+      "RMSE": 0.06075,
+      "precision_direccional": NaN,
+      "n": 403,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.037015,
+      "RMSE": 0.060861,
+      "precision_direccional": 0.436725,
+      "n": 403,
+      "n_con_direccion": 403
+    },
+    "lstm": {
+      "MAE": 0.036065,
+      "RMSE": 0.060392,
+      "precision_direccional": 0.498759,
+      "n": 403,
+      "n_con_direccion": 403
+    }
+  },
+  "TE": {
+    "cero": {
+      "MAE": 0.028896,
+      "RMSE": 0.039252,
+      "precision_direccional": NaN,
+      "n": 403,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.029592,
+      "RMSE": 0.040098,
+      "precision_direccional": 0.48995,
+      "n": 403,
+      "n_con_direccion": 398
+    },
+    "lstm": {
+      "MAE": 0.028895,
+      "RMSE": 0.039281,
+      "precision_direccional": 0.537688,
+      "n": 403,
+      "n_con_direccion": 398
+    }
+  },
+  "simulacion_TE": {
+    "rendimiento_regla_%": -39.38,
+    "rendimiento_byh_%": -77.04,
+    "operaciones": 36,
+    "win_rate_%": 52.8,
+    "dias_en_posicion_%": 30.8
+  },
+  "con_ventaja": false,
+  "lstm_supera_lineal_en_VA": true,
+  "desviacion_pred_vs_y_TE": 0.1156,
+  "semillas": [
+    {
+      "semilla": 1,
+      "epocas": 30,
+      "mejor_epoca": 10,
+      "tiempo_s": 21.45
+    },
+    {
+      "semilla": 2,
+      "epocas": 29,
+      "mejor_epoca": 9,
+      "tiempo_s": 20.63
+    },
+    {
+      "semilla": 3,
+      "epocas": 62,
+      "mejor_epoca": 42,
+      "tiempo_s": 36.76
+    }
+  ],
+  "tiempo_total_s": 86.0
+}

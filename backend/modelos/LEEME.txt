@@ -1,0 +1,5 @@
+Modelo final ya copiado desde Google Drive (DL_Finanzas_BTCUSDT_v2/modelos/):
+- contrato_variables.json (version BTCUSDT-LSTM16-A-b8a97484)
+- escalador_final_A.joblib
+- cap11_A_LSTM_16_s1/s2/s3.keras (Keras 3.13.2)
+- lineal_final_A.joblib (referencia, no lo usa el agente)

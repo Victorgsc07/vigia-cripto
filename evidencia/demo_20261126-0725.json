@@ -1,0 +1,22 @@
+[
+  {
+    "error": "E6",
+    "paso": "COMPRAR con 0.5 USDT (mínimo del par 1.0, BTC 60,843.48)",
+    "esperado": "rechazada por saldo insuficiente",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "Saldo insuficiente: con 0.50 disponibles la orden sería de 0.43, menor al mínimo del par (1.00).",
+    "hora": "07:25:08"
+  },
+  {
+    "error": "E6",
+    "paso": "Simulador: comprar 1 BTC con 100 USDT",
+    "esperado": "SaldoInsuficiente",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "Saldo insuficiente: se requieren 60,843.48 y hay 100.00.",
+    "hora": "07:25:08"
+  }
+]

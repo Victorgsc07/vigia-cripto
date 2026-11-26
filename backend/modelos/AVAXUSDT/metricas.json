@@ -1,0 +1,97 @@
+{
+  "simbolo": "AVAXUSDT",
+  "version_modelo": "AVAXUSDT-LSTM16-A-20261126",
+  "entrenado": "2026-11-26T16:58:56+00:00",
+  "dispositivo": "CPU",
+  "velas": 1918,
+  "desde": "2021-08-26",
+  "hasta": "2026-11-25",
+  "particiones": {
+    "TR": 1328,
+    "VA": 285,
+    "TE": 284
+  },
+  "limites": {
+    "TR_fin_objetivo": "2025-05-05",
+    "VA_inicio_objetivo": "2025-05-06",
+    "VA_fin_objetivo": "2026-02-14",
+    "TE_inicio_objetivo": "2026-02-15"
+  },
+  "VA": {
+    "cero": {
+      "MAE": 0.033971,
+      "RMSE": 0.045765,
+      "precision_direccional": NaN,
+      "n": 285,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.033879,
+      "RMSE": 0.045825,
+      "precision_direccional": 0.517606,
+      "n": 285,
+      "n_con_direccion": 284
+    },
+    "lstm": {
+      "MAE": 0.033855,
+      "RMSE": 0.045579,
+      "precision_direccional": 0.507042,
+      "n": 285,
+      "n_con_direccion": 284
+    }
+  },
+  "TE": {
+    "cero": {
+      "MAE": 0.025256,
+      "RMSE": 0.036762,
+      "precision_direccional": NaN,
+      "n": 284,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.025962,
+      "RMSE": 0.037278,
+      "precision_direccional": 0.489437,
+      "n": 284,
+      "n_con_direccion": 284
+    },
+    "lstm": {
+      "MAE": 0.025516,
+      "RMSE": 0.036849,
+      "precision_direccional": 0.475352,
+      "n": 284,
+      "n_con_direccion": 284
+    }
+  },
+  "simulacion_TE": {
+    "rendimiento_regla_%": -3.47,
+    "rendimiento_byh_%": -30.99,
+    "operaciones": 23,
+    "win_rate_%": 30.4,
+    "dias_en_posicion_%": 29.2
+  },
+  "con_ventaja": false,
+  "lstm_supera_lineal_en_VA": true,
+  "desviacion_pred_vs_y_TE": 0.0679,
+  "semillas": [
+    {
+      "semilla": 1,
+      "epocas": 62,
+      "mejor_epoca": 42,
+      "tiempo_s": 35.58
+    },
+    {
+      "semilla": 2,
+      "epocas": 38,
+      "mejor_epoca": 18,
+      "tiempo_s": 19.01
+    },
+    {
+      "semilla": 3,
+      "epocas": 21,
+      "mejor_epoca": 1,
+      "tiempo_s": 13.99
+    }
+  ],
+  "tiempo_total_s": 76.0
+}

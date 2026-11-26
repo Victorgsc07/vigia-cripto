@@ -1,0 +1,97 @@
+{
+  "simbolo": "XLMUSDT",
+  "version_modelo": "XLMUSDT-LSTM16-A-20261126",
+  "entrenado": "2026-11-26T17:03:53+00:00",
+  "dispositivo": "CPU",
+  "velas": 2714,
+  "desde": "2019-06-22",
+  "hasta": "2026-11-25",
+  "particiones": {
+    "TR": 1885,
+    "VA": 404,
+    "TE": 404
+  },
+  "limites": {
+    "TR_fin_objetivo": "2024-09-08",
+    "VA_inicio_objetivo": "2024-09-09",
+    "VA_fin_objetivo": "2025-10-17",
+    "TE_inicio_objetivo": "2025-10-18"
+  },
+  "VA": {
+    "cero": {
+      "MAE": 0.035686,
+      "RMSE": 0.061951,
+      "precision_direccional": NaN,
+      "n": 404,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.036432,
+      "RMSE": 0.062743,
+      "precision_direccional": 0.47619,
+      "n": 404,
+      "n_con_direccion": 399
+    },
+    "lstm": {
+      "MAE": 0.03529,
+      "RMSE": 0.061017,
+      "precision_direccional": 0.551378,
+      "n": 404,
+      "n_con_direccion": 399
+    }
+  },
+  "TE": {
+    "cero": {
+      "MAE": 0.028036,
+      "RMSE": 0.040083,
+      "precision_direccional": NaN,
+      "n": 404,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.028709,
+      "RMSE": 0.040608,
+      "precision_direccional": 0.460199,
+      "n": 404,
+      "n_con_direccion": 402
+    },
+    "lstm": {
+      "MAE": 0.028024,
+      "RMSE": 0.039779,
+      "precision_direccional": 0.5199,
+      "n": 404,
+      "n_con_direccion": 402
+    }
+  },
+  "simulacion_TE": {
+    "rendimiento_regla_%": 23.18,
+    "rendimiento_byh_%": -58.59,
+    "operaciones": 41,
+    "win_rate_%": 61.0,
+    "dias_en_posicion_%": 37.1
+  },
+  "con_ventaja": true,
+  "lstm_supera_lineal_en_VA": true,
+  "desviacion_pred_vs_y_TE": 0.1155,
+  "semillas": [
+    {
+      "semilla": 1,
+      "epocas": 42,
+      "mejor_epoca": 22,
+      "tiempo_s": 28.14
+    },
+    {
+      "semilla": 2,
+      "epocas": 35,
+      "mejor_epoca": 15,
+      "tiempo_s": 23.19
+    },
+    {
+      "semilla": 3,
+      "epocas": 38,
+      "mejor_epoca": 18,
+      "tiempo_s": 25.83
+    }
+  ],
+  "tiempo_total_s": 84.4
+}

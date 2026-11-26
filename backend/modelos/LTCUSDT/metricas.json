@@ -1,0 +1,97 @@
+{
+  "simbolo": "LTCUSDT",
+  "version_modelo": "LTCUSDT-LSTM16-A-20261126",
+  "entrenado": "2026-11-26T17:00:06+00:00",
+  "dispositivo": "CPU",
+  "velas": 3017,
+  "desde": "2018-08-23",
+  "hasta": "2026-11-25",
+  "particiones": {
+    "TR": 2097,
+    "VA": 449,
+    "TE": 450
+  },
+  "limites": {
+    "TR_fin_objetivo": "2024-06-09",
+    "VA_inicio_objetivo": "2024-06-10",
+    "VA_fin_objetivo": "2025-09-01",
+    "TE_inicio_objetivo": "2025-09-02"
+  },
+  "VA": {
+    "cero": {
+      "MAE": 0.029301,
+      "RMSE": 0.040821,
+      "precision_direccional": NaN,
+      "n": 449,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.029478,
+      "RMSE": 0.041091,
+      "precision_direccional": 0.482143,
+      "n": 449,
+      "n_con_direccion": 448
+    },
+    "lstm": {
+      "MAE": 0.029159,
+      "RMSE": 0.040693,
+      "precision_direccional": 0.529018,
+      "n": 449,
+      "n_con_direccion": 448
+    }
+  },
+  "TE": {
+    "cero": {
+      "MAE": 0.021416,
+      "RMSE": 0.03215,
+      "precision_direccional": NaN,
+      "n": 450,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.021741,
+      "RMSE": 0.032376,
+      "precision_direccional": 0.504444,
+      "n": 450,
+      "n_con_direccion": 450
+    },
+    "lstm": {
+      "MAE": 0.021433,
+      "RMSE": 0.032168,
+      "precision_direccional": 0.486667,
+      "n": 450,
+      "n_con_direccion": 450
+    }
+  },
+  "simulacion_TE": {
+    "rendimiento_regla_%": -25.1,
+    "rendimiento_byh_%": -60.7,
+    "operaciones": 50,
+    "win_rate_%": 48.0,
+    "dias_en_posicion_%": 64.9
+  },
+  "con_ventaja": false,
+  "lstm_supera_lineal_en_VA": true,
+  "desviacion_pred_vs_y_TE": 0.0431,
+  "semillas": [
+    {
+      "semilla": 1,
+      "epocas": 22,
+      "mejor_epoca": 2,
+      "tiempo_s": 17.06
+    },
+    {
+      "semilla": 2,
+      "epocas": 27,
+      "mejor_epoca": 7,
+      "tiempo_s": 19.96
+    },
+    {
+      "semilla": 3,
+      "epocas": 37,
+      "mejor_epoca": 17,
+      "tiempo_s": 25.86
+    }
+  ],
+  "tiempo_total_s": 70.4
+}

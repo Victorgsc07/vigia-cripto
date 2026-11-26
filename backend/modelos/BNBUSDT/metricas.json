@@ -1,0 +1,97 @@
+{
+  "simbolo": "BNBUSDT",
+  "version_modelo": "BNBUSDT-LSTM16-A-20261126",
+  "entrenado": "2026-11-26T16:53:02+00:00",
+  "dispositivo": "CPU",
+  "velas": 2820,
+  "desde": "2019-03-07",
+  "hasta": "2026-11-25",
+  "particiones": {
+    "TR": 1959,
+    "VA": 420,
+    "TE": 420
+  },
+  "limites": {
+    "TR_fin_objetivo": "2024-08-07",
+    "VA_inicio_objetivo": "2024-08-08",
+    "VA_fin_objetivo": "2025-10-01",
+    "TE_inicio_objetivo": "2025-10-02"
+  },
+  "VA": {
+    "cero": {
+      "MAE": 0.018058,
+      "RMSE": 0.024893,
+      "precision_direccional": NaN,
+      "n": 420,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.018228,
+      "RMSE": 0.024965,
+      "precision_direccional": 0.542857,
+      "n": 420,
+      "n_con_direccion": 420
+    },
+    "lstm": {
+      "MAE": 0.01799,
+      "RMSE": 0.024823,
+      "precision_direccional": 0.540476,
+      "n": 420,
+      "n_con_direccion": 420
+    }
+  },
+  "TE": {
+    "cero": {
+      "MAE": 0.017965,
+      "RMSE": 0.026611,
+      "precision_direccional": NaN,
+      "n": 420,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.018441,
+      "RMSE": 0.027329,
+      "precision_direccional": 0.504762,
+      "n": 420,
+      "n_con_direccion": 420
+    },
+    "lstm": {
+      "MAE": 0.018112,
+      "RMSE": 0.026914,
+      "precision_direccional": 0.511905,
+      "n": 420,
+      "n_con_direccion": 420
+    }
+  },
+  "simulacion_TE": {
+    "rendimiento_regla_%": -46.12,
+    "rendimiento_byh_%": -46.12,
+    "operaciones": 1,
+    "win_rate_%": 0.0,
+    "dias_en_posicion_%": 100.0
+  },
+  "con_ventaja": false,
+  "lstm_supera_lineal_en_VA": true,
+  "desviacion_pred_vs_y_TE": 0.0273,
+  "semillas": [
+    {
+      "semilla": 1,
+      "epocas": 21,
+      "mejor_epoca": 1,
+      "tiempo_s": 16.03
+    },
+    {
+      "semilla": 2,
+      "epocas": 21,
+      "mejor_epoca": 1,
+      "tiempo_s": 17.84
+    },
+    {
+      "semilla": 3,
+      "epocas": 21,
+      "mejor_epoca": 1,
+      "tiempo_s": 15.83
+    }
+  ],
+  "tiempo_total_s": 56.9
+}

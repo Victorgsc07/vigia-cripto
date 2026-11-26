@@ -1,0 +1,8 @@
+{
+  "max_exposicion": 0.95,
+  "perdida_diaria_max": 0.05,
+  "antiguedad_max_horas": 30.0,
+  "deslizamiento_bps": 5.0,
+  "costo_por_lado": 0.0,
+  "exigir_coherencia_modelo": false
+}

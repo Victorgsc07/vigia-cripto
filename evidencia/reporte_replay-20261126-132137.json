@@ -1,0 +1,36 @@
+{
+  "cuenta": "replay-20261126-132137",
+  "modo": "replay",
+  "ciclos": 200,
+  "desde": "2026-05-09",
+  "hasta": "2026-11-24",
+  "costo_por_lado": 0.0,
+  "deslizamiento_bps": 5.0,
+  "estrategias": {
+    "Agente con LLM": {
+      "patrimonio_final": 37712.75,
+      "rendimiento_neto_%": -24.574,
+      "max_drawdown_%": -30.445,
+      "operaciones_cerradas": 0,
+      "win_rate_%": null,
+      "latencia_media_llm_s": 35.06,
+      "acciones_rechazadas": 69,
+      "json_invalidos": 0
+    },
+    "Modelo sin LLM": {
+      "patrimonio_final": 38144.01,
+      "rendimiento_neto_%": -23.712,
+      "max_drawdown_%": -29.328,
+      "operaciones_cerradas": 7,
+      "win_rate_%": 42.86
+    },
+    "Comprar y mantener": {
+      "patrimonio_final": 37712.74,
+      "rendimiento_neto_%": -24.575,
+      "max_drawdown_%": -30.445,
+      "operaciones_cerradas": 0,
+      "win_rate_%": null
+    }
+  },
+  "nota": "Mismos precios de referencia, costos y deslizamiento. El replay es histórico y se reporta aparte del modo en vivo."
+}

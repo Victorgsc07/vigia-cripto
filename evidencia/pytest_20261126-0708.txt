@@ -1,0 +1,48 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Victor Gabriel\Desktop\tradebot\backend\.venv\python.exe
+rootdir: C:\Users\Victor Gabriel\Desktop\tradebot\backend
+plugins: anyio-4.16.0
+collecting ... collected 40 items
+
+tests/test_agente.py::test_ciclo_completo_compra_en_paper PASSED         [  2%]
+tests/test_agente.py::test_herramientas_de_solo_lectura PASSED           [  5%]
+tests/test_agente.py::test_validacion_de_propuesta PASSED                [  7%]
+tests/test_agente.py::test_E1_api_sin_respuesta_y_limite_de_solicitudes PASSED [ 10%]
+tests/test_agente.py::test_E2_dato_atrasado PASSED                       [ 12%]
+tests/test_agente.py::test_E3_ollama_detenido PASSED                     [ 15%]
+tests/test_agente.py::test_E4_json_invalido PASSED                       [ 17%]
+tests/test_agente.py::test_E5_clave_incorrecta PASSED                    [ 20%]
+tests/test_agente.py::test_E5b_gateway_rechaza_clave PASSED              [ 22%]
+tests/test_agente.py::test_E6_saldo_insuficiente PASSED                  [ 25%]
+tests/test_agente.py::test_E7_evento_duplicado PASSED                    [ 27%]
+tests/test_agente.py::test_E8_reinicio_del_backend_sin_duplicar PASSED   [ 30%]
+tests/test_agente.py::test_E9_boton_detener PASSED                       [ 32%]
+tests/test_agente.py::test_perdida_diaria_bloquea PASSED                 [ 35%]
+tests/test_agente.py::test_sin_cortos_ni_apalancamiento PASSED           [ 37%]
+tests/test_agente.py::test_ordenes_reales_bloqueadas PASSED              [ 40%]
+tests/test_agente.py::test_replay_separado_y_reporte PASSED              [ 42%]
+tests/test_agente.py::test_paginacion_mexc_limite_500 PASSED             [ 45%]
+tests/test_agente.py::test_pnl_operaciones_realizado_y_no_realizado PASSED [ 47%]
+tests/test_avisos.py::test_avisa_cuando_coinciden_modelo_llm_y_riesgo PASSED [ 50%]
+tests/test_avisos.py::test_no_avisa_si_el_llm_no_compra PASSED           [ 52%]
+tests/test_avisos.py::test_no_avisa_si_el_modelo_no_da_senal PASSED      [ 55%]
+tests/test_avisos.py::test_un_aviso_por_vela_y_el_replay_no_avisa PASSED [ 57%]
+tests/test_avisos.py::test_falla_de_canal_no_detiene_el_ciclo_ni_filtra_el_token PASSED [ 60%]
+tests/test_modelo.py::test_prediccion_con_contrato[A] PASSED             [ 62%]
+tests/test_modelo.py::test_prediccion_con_contrato[B] PASSED             [ 65%]
+tests/test_modelo.py::test_faltan_archivos PASSED                        [ 67%]
+tests/test_modelo.py::test_pocas_velas PASSED                            [ 70%]
+tests/test_real.py::test_firma_hmac_y_formato_sin_notacion_cientifica PASSED [ 72%]
+tests/test_real.py::test_paper_no_crea_cliente_privado PASSED            [ 75%]
+tests/test_real.py::test_doble_interruptor PASSED                        [ 77%]
+tests/test_real.py::test_prueba_mexc_valida_sin_ejecutar PASSED          [ 80%]
+tests/test_real.py::test_real_compra_con_tope_y_venta_solo_de_lo_del_bot PASSED [ 82%]
+tests/test_real.py::test_tope_diario_y_saldo_minimo PASSED               [ 85%]
+tests/test_real.py::test_rechazo_de_mexc_pausa_al_agente PASSED          [ 87%]
+tests/test_real.py::test_timeout_ambiguo_se_resuelve_sin_duplicar PASSED [ 90%]
+tests/test_real.py::test_espejo_idempotente PASSED                       [ 92%]
+tests/test_real.py::test_liquidar_real PASSED                            [ 95%]
+tests/test_real.py::test_graduacion_real_no_envia_sin_activacion_manual PASSED [ 97%]
+tests/test_real.py::test_graduacion_8_por_ciento_y_activacion_manual PASSED [100%]
+
+============================= 40 passed in 4.60s ==============================

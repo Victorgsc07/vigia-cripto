@@ -1,0 +1,12 @@
+# Python 3.11 o 3.12 recomendado (TensorFlow para cargar los checkpoints .keras de Colab)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+requests>=2.32
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+tensorflow>=2.20
+keras>=3.13   # los .keras se guardaron con Keras 3.13.2
+pytest>=8.0

@@ -1,0 +1,330 @@
+[
+  {
+    "error": "E5",
+    "paso": "Login con contraseña incorrecta",
+    "esperado": "401",
+    "http": 401,
+    "respuesta": {
+      "detalle": "Usuario o contraseña incorrectos."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:26"
+  },
+  {
+    "error": "E5",
+    "paso": "Gateway LLM sin X-API-Key",
+    "esperado": "401",
+    "http": 401,
+    "respuesta": {
+      "detalle": "Falta la API key (cabecera X-API-Key)."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:26"
+  },
+  {
+    "error": "E5",
+    "paso": "Gateway LLM con X-API-Key falsa",
+    "esperado": "401",
+    "http": 401,
+    "respuesta": {
+      "detalle": "API key incorrecta."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:26"
+  },
+  {
+    "error": "E5",
+    "paso": "Panel sin token",
+    "esperado": "401",
+    "http": 401,
+    "respuesta": {
+      "detalle": "Falta el token de sesión."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:26"
+  },
+  {
+    "error": "E9",
+    "paso": "Revisar vela con el agente detenido",
+    "esperado": "409 agente_no_activo",
+    "http": 409,
+    "respuesta": {
+      "tipo": "agente_no_activo",
+      "detalle": "El agente está 'detenido'; no se toman decisiones."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:26"
+  },
+  {
+    "error": "E2",
+    "paso": "Bajar antigüedad máxima a 0.01 h (36 s)",
+    "esperado": "200",
+    "http": 200,
+    "respuesta": {
+      "max_exposicion": 0.95,
+      "perdida_diaria_max": 0.05,
+      "antiguedad_max_horas": 0.01,
+      "deslizamiento_bps": 5.0,
+      "costo_por_lado": 0.0,
+      "exigir_coherencia_modelo": false
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:27"
+  },
+  {
+    "error": "E2",
+    "paso": "Revisar vela con límite de 0.01 h",
+    "esperado": "503 dato_atrasado y agente pausado",
+    "http": 503,
+    "respuesta": {
+      "tipo": "dato_atrasado",
+      "detalle": "La última vela cerrada tiene 13.3 h; el máximo permitido es 0.01 h. No se decide con datos viejos."
+    },
+    "ok": true,
+    "nota": "estado → pausado",
+    "hora": "07:19:27"
+  },
+  {
+    "error": "E2",
+    "paso": "Restaurar antigüedad máxima a 30 h",
+    "esperado": "200",
+    "http": 200,
+    "respuesta": {
+      "max_exposicion": 0.95,
+      "perdida_diaria_max": 0.05,
+      "antiguedad_max_horas": 30.0,
+      "deslizamiento_bps": 5.0,
+      "costo_por_lado": 0.0,
+      "exigir_coherencia_modelo": false
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:19:27"
+  },
+  {
+    "error": "E1",
+    "paso": "Revisar vela sin internet",
+    "esperado": "503 api_mercado y agente pausado",
+    "http": 503,
+    "respuesta": {
+      "tipo": "api_mercado",
+      "detalle": "MEXC /api/v3/klines: sin respuesta (ConnectionError) tras 3 intentos. Se pausan nuevas decisiones."
+    },
+    "ok": true,
+    "nota": "estado → pausado",
+    "hora": "07:19:51"
+  },
+  {
+    "error": "E3",
+    "paso": "Cerrar Ollama",
+    "esperado": "puerto 11434 sin respuesta",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "",
+    "hora": "07:20:15"
+  },
+  {
+    "error": "E3",
+    "paso": "Revisar vela con Ollama cerrado",
+    "esperado": "503 ollama_no_disponible, pausado, vela sin marcar",
+    "http": 503,
+    "respuesta": {
+      "tipo": "ollama_no_disponible",
+      "detalle": "Ollama no responde en http://127.0.0.1:11434 (ConnectionError). Inicia Ollama ('ollama serve') y reanuda el agente."
+    },
+    "ok": true,
+    "nota": "estado → pausado",
+    "hora": "07:20:25"
+  },
+  {
+    "error": "E3",
+    "paso": "Volver a abrir Ollama",
+    "esperado": "puerto 11434 responde",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "",
+    "hora": "07:20:42"
+  },
+  {
+    "error": "CICLO",
+    "paso": "Reintentar la vela tras recuperar Ollama",
+    "esperado": "200 procesada (decisión real del LLM)",
+    "http": 200,
+    "respuesta": {
+      "resultado": "procesada",
+      "cuenta": "live",
+      "modo": "live",
+      "fecha_vela": "2026-11-25",
+      "pronostico": 0.0009016927689576168,
+      "senal_modelo": "EFECTIVO",
+      "accion_llm": "MANTENER",
+      "justificacion": "El modelo de señalación indica una señal de efectivo, pero los rendimientos últimos 5 no muestran una tendencia clara. El SMA20 está en un umbral de 0.05% de atracción, lo que sugiere una tendencia estable. [herramientas: consultar_indicadores]",
+      "accion_final": "MANTENER",
+      "aprobada": true,
+      "motivos": [
+        "Sin orden: se conserva la posición actual."
+      ],
+      "orden": null,
+      "latencia_llm_s": 43.07062520040199,
+      "patrimonio": 50000.0
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:26"
+  },
+  {
+    "error": "E7",
+    "paso": "Revisar la misma vela otra vez",
+    "esperado": "409 evento_duplicado, sin segunda orden",
+    "http": 409,
+    "respuesta": {
+      "tipo": "evento_duplicado",
+      "detalle": "La vela 2026-11-25 ya fue procesada; no se repite la decisión."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:27"
+  },
+  {
+    "error": "E7",
+    "paso": "Decisiones por vela en la cuenta live",
+    "esperado": "cada vela una sola vez",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "1 decisiones, 1 velas distintas",
+    "hora": "07:21:27"
+  },
+  {
+    "error": "E8",
+    "paso": "Matar el proceso del backend (PID 22624)",
+    "esperado": "backend caído",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:27"
+  },
+  {
+    "error": "E8",
+    "paso": "Estado y cartera tras reiniciar",
+    "esperado": "iguales a antes del reinicio",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "estado corriendo→corriendo; cantidad 0.0→0.0; efectivo 50000.00→50000.00; decisiones 1→1; órdenes 0→0",
+    "hora": "07:21:35"
+  },
+  {
+    "error": "E8",
+    "paso": "Revisar vela después del reinicio",
+    "esperado": "409 evento_duplicado (no se repite)",
+    "http": 409,
+    "respuesta": {
+      "tipo": "evento_duplicado",
+      "detalle": "La vela 2026-11-25 ya fue procesada; no se repite la decisión."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:36"
+  },
+  {
+    "error": "E9",
+    "paso": "Pulsar Detener",
+    "esperado": "200 estado detenido",
+    "http": 200,
+    "respuesta": {
+      "estado": "detenido",
+      "motivo": "Detenido por el usuario: órdenes bloqueadas; la posición se conserva",
+      "desde": "2026-11-26T13:21:36Z",
+      "por": "admin"
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:36"
+  },
+  {
+    "error": "E9",
+    "paso": "Revisar vela con el agente detenido",
+    "esperado": "409 agente_no_activo",
+    "http": 409,
+    "respuesta": {
+      "tipo": "agente_no_activo",
+      "detalle": "El agente está 'detenido'; no se toman decisiones."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:36"
+  },
+  {
+    "error": "E9",
+    "paso": "La posición se conserva al detener",
+    "esperado": "misma cantidad",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "BTC 0.0 → 0.0. Liquidar es un botón aparte (POST /api/control/liquidar); no se pulsa en la demo.",
+    "hora": "07:21:36"
+  },
+  {
+    "error": "E6",
+    "paso": "COMPRAR con 3 USDT (mínimo del par 1.0, BTC 60,859.09)",
+    "esperado": "rechazada por saldo insuficiente",
+    "http": null,
+    "respuesta": null,
+    "ok": false,
+    "nota": "Exposición 93.4 % ≤ límite 95 %.",
+    "hora": "07:21:37"
+  },
+  {
+    "error": "E6",
+    "paso": "Simulador: comprar 1 BTC con 100 USDT",
+    "esperado": "SaldoInsuficiente",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "Saldo insuficiente: se requieren 60,859.09 y hay 100.00.",
+    "hora": "07:21:37"
+  },
+  {
+    "error": "REPLAY",
+    "paso": "Lanzar replay 2026-05-09 → 2026-11-24 (máx. 200 ciclos)",
+    "esperado": "200 aceptado",
+    "http": 200,
+    "respuesta": {
+      "aceptado": true,
+      "mensaje": "Replay en curso; los resultados se guardan en una cuenta 'replay-…' separada."
+    },
+    "ok": true,
+    "nota": "",
+    "hora": "07:21:37"
+  },
+  {
+    "error": "REPLAY",
+    "paso": "Replay terminado",
+    "esperado": "≥ 20 ciclos",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "200 ciclos en 7431 s; errores: 0 ",
+    "hora": "09:25:27"
+  },
+  {
+    "error": "PYTEST",
+    "paso": "pytest -v (9 errores con dobles + controles)",
+    "esperado": "todas pasan",
+    "http": null,
+    "respuesta": null,
+    "ok": true,
+    "nota": "============================= 40 passed in 4.60s ==============================",
+    "hora": "09:25:33"
+  }
+]

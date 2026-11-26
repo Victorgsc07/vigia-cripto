@@ -1,0 +1,15 @@
+# Secretos y datos locales (nunca al repositorio)
+.env
+backend/.env
+backend/data/*.db*
+logs/
+*.log
+!evidencia/*.log
+
+# Entornos y compilados (se regeneran)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/

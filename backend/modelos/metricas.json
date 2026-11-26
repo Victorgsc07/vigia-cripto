@@ -1,0 +1,15 @@
+{
+  "simbolo": "BTCUSDT",
+  "version_modelo": "BTCUSDT-LSTM16-A-b8a97484",
+  "dispositivo": "GPU T4 (Colab) — modelo oficial de la práctica",
+  "fuente": "Drive DL_Finanzas_BTCUSDT_v2 (capítulos 7 a 11)",
+  "velas": 3015, "desde": "2018-08-23", "hasta": "2026-11-24",
+  "particiones": {"TR": 2096, "VA": 449, "TE": 449},
+  "limites": {"TR_fin_objetivo": "2024-06-09", "VA_inicio_objetivo": "2024-06-10", "VA_fin_objetivo": "2025-09-01",
+              "TE_inicio_objetivo": "2025-09-02"},
+  "VA": {"cero": {"RMSE": 0.024368}, "lineal": {"RMSE": 0.024265}, "lstm": {"RMSE": 0.024305}},
+  "TE": {"cero": {"RMSE": 0.022653}, "lineal": {"RMSE": 0.022876}, "lstm": {"RMSE": 0.022685}},
+  "simulacion_TE": {"rendimiento_regla_%": -44.3, "rendimiento_byh_%": -46.0, "operaciones": 27, "win_rate_%": 48.0},
+  "con_ventaja": false,
+  "nota": "En TE la LSTM no supera al pronóstico cero (RMSE 2.2685 % vs 2.2653 %), aunque la regla perdió un poco menos que comprar y mantener."
+}

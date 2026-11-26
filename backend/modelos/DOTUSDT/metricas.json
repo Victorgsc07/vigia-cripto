@@ -1,0 +1,97 @@
+{
+  "simbolo": "DOTUSDT",
+  "version_modelo": "DOTUSDT-LSTM16-A-20261126",
+  "entrenado": "2026-11-26T17:01:31+00:00",
+  "dispositivo": "CPU",
+  "velas": 2287,
+  "desde": "2020-08-22",
+  "hasta": "2026-11-25",
+  "particiones": {
+    "TR": 1586,
+    "VA": 340,
+    "TE": 340
+  },
+  "limites": {
+    "TR_fin_objetivo": "2025-01-14",
+    "VA_inicio_objetivo": "2025-01-15",
+    "VA_fin_objetivo": "2025-12-20",
+    "TE_inicio_objetivo": "2025-12-21"
+  },
+  "VA": {
+    "cero": {
+      "MAE": 0.032659,
+      "RMSE": 0.044559,
+      "precision_direccional": NaN,
+      "n": 340,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.033475,
+      "RMSE": 0.045411,
+      "precision_direccional": 0.480826,
+      "n": 340,
+      "n_con_direccion": 339
+    },
+    "lstm": {
+      "MAE": 0.032467,
+      "RMSE": 0.044395,
+      "precision_direccional": 0.495575,
+      "n": 340,
+      "n_con_direccion": 339
+    }
+  },
+  "TE": {
+    "cero": {
+      "MAE": 0.02802,
+      "RMSE": 0.042502,
+      "precision_direccional": NaN,
+      "n": 340,
+      "n_con_direccion": 0
+    },
+    "lineal": {
+      "MAE": 0.028302,
+      "RMSE": 0.042553,
+      "precision_direccional": 0.539823,
+      "n": 340,
+      "n_con_direccion": 339
+    },
+    "lstm": {
+      "MAE": 0.027846,
+      "RMSE": 0.042413,
+      "precision_direccional": 0.581121,
+      "n": 340,
+      "n_con_direccion": 339
+    }
+  },
+  "simulacion_TE": {
+    "rendimiento_regla_%": -24.17,
+    "rendimiento_byh_%": -64.09,
+    "operaciones": 19,
+    "win_rate_%": 52.6,
+    "dias_en_posicion_%": 25.9
+  },
+  "con_ventaja": true,
+  "lstm_supera_lineal_en_VA": true,
+  "desviacion_pred_vs_y_TE": 0.0686,
+  "semillas": [
+    {
+      "semilla": 1,
+      "epocas": 45,
+      "mejor_epoca": 25,
+      "tiempo_s": 26.62
+    },
+    {
+      "semilla": 2,
+      "epocas": 38,
+      "mejor_epoca": 18,
+      "tiempo_s": 24.0
+    },
+    {
+      "semilla": 3,
+      "epocas": 48,
+      "mejor_epoca": 28,
+      "tiempo_s": 27.07
+    }
+  ],
+  "tiempo_total_s": 84.9
+}

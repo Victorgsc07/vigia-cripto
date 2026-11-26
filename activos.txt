@@ -1,0 +1,17 @@
+# Activos del laboratorio (pares USDT de MEXC, uno por línea). Edita esta lista y vuelve a correr entrenar_activos.bat.
+# BTCUSDT usa el modelo oficial de la práctica (entrenado en T4); los demás se entrenan en tu CPU con el mismo protocolo.
+BTCUSDT
+ETHUSDT
+SOLUSDT
+XRPUSDT
+BNBUSDT
+DOGEUSDT
+ADAUSDT
+TRXUSDT
+LINKUSDT
+AVAXUSDT
+LTCUSDT
+DOTUSDT
+BCHUSDT
+XLMUSDT
+UNIUSDT

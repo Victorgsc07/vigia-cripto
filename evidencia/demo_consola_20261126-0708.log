@@ -1,0 +1,519 @@
+
+======================================================================
+Demostración del tradebot (modo Paper)
+======================================================================
+Sesión iniciada.
+
+======================================================================
+E5 · Clave incorrecta
+======================================================================
+[OK ] E5 · Login con contraseña incorrecta → HTTP 401 {"detalle": "Usuario o contraseña incorrectos."} 
+[OK ] E5 · Gateway LLM sin X-API-Key → HTTP 401 {"detalle": "Falta la API key (cabecera X-API-Key)."} 
+[OK ] E5 · Gateway LLM con X-API-Key falsa → HTTP 401 {"detalle": "API key incorrecta."} 
+[OK ] E5 · Panel sin token → HTTP 401 {"detalle": "Falta el token de sesión."} 
+
+======================================================================
+E9 (parte 1) · Con el agente detenido no se decide
+======================================================================
+[OK ] E9 · Revisar vela con el agente detenido → HTTP 409 {"tipo": "agente_no_activo", "detalle": "El agente está 'detenido'; no se toman decisiones."} 
+
+======================================================================
+E2 · Dato atrasado
+======================================================================
+[OK ] E2 · Bajar antigüedad máxima a 0.01 h (36 s) → HTTP 200 {"max_exposicion": 0.95, "perdida_diaria_max": 0.05, "antiguedad_max_horas": 0.01, "deslizamiento_bps": 5.0, "costo_por_lado": 0.0, "exigir_coherencia_modelo": false} 
+[OK ] E2 · Revisar vela con límite de 0.01 h → HTTP 503 {"tipo": "dato_atrasado", "detalle": "La última vela cerrada tiene 13.3 h; el máximo permitido es 0.01 h. No se decide con datos viejos."} estado → pausado
+[OK ] E2 · Restaurar antigüedad máxima a 30 h → HTTP 200 {"max_exposicion": 0.95, "perdida_diaria_max": 0.05, "antiguedad_max_horas": 30.0, "deslizamiento_bps": 5.0, "costo_por_lado": 0.0, "exigir_coherencia_modelo": false} 
+
+======================================================================
+E1 · La API de MEXC no responde
+======================================================================
+
+>>> DESCONECTA EL INTERNET (Wi-Fi apagado o modo avión) y luego presiona Enter...
+[OK ] E1 · Revisar vela sin internet → HTTP 503 {"tipo": "api_mercado", "detalle": "MEXC /api/v3/klines: sin respuesta (ConnectionError) tras 3 intentos. Se pausan nuevas decisiones."} estado → pausado
+
+>>> VUELVE A CONECTAR EL INTERNET y presiona Enter cuando tengas conexión...
+
+======================================================================
+E3 · Ollama detenido
+======================================================================
+[OK ] E3 · Cerrar Ollama → HTTP None  
+[OK ] E3 · Revisar vela con Ollama cerrado → HTTP 503 {"tipo": "ollama_no_disponible", "detalle": "Ollama no responde en http://127.0.0.1:11434 (ConnectionError). Inicia Ollama ('ollama serve') y reanuda el agente."} estado → pausado
+[OK ] E3 · Volver a abrir Ollama → HTTP None  
+
+======================================================================
+Ciclo en vivo + E7 · Evento duplicado
+======================================================================
+[OK ] CICLO · Reintentar la vela tras recuperar Ollama → HTTP 200 {"resultado": "procesada", "cuenta": "live", "modo": "live", "fecha_vela": "2026-11-25", "pronostico": 0.0009016927689576168, "senal_modelo": "EFECTIVO", "accion_llm": "MANTENER", "justificacion": "El modelo de señalación indica una señal de efectivo, pero los rendimientos últimos 5 no muestran una  
+[OK ] E7 · Revisar la misma vela otra vez → HTTP 409 {"tipo": "evento_duplicado", "detalle": "La vela 2026-11-25 ya fue procesada; no se repite la decisión."} 
+[OK ] E7 · Decisiones por vela en la cuenta live → HTTP None  1 decisiones, 1 velas distintas
+
+======================================================================
+E8 · Reinicio del backend
+======================================================================
+[OK ] E8 · Matar el proceso del backend (PID 22624) → HTTP None  
+[OK ] E8 · Estado y cartera tras reiniciar → HTTP None  estado corriendo→corriendo; cantidad 0.0→0.0; efectivo 50000.00→50000.00; decisiones 1→1; órdenes 0→0
+[OK ] E8 · Revisar vela después del reinicio → HTTP 409 {"tipo": "evento_duplicado", "detalle": "La vela 2026-11-25 ya fue procesada; no se repite la decisión."} 
+
+======================================================================
+E9 (parte 2) · Botón Detener
+======================================================================
+[OK ] E9 · Pulsar Detener → HTTP 200 {"estado": "detenido", "motivo": "Detenido por el usuario: órdenes bloqueadas; la posición se conserva", "desde": "2026-11-26T13:21:36Z", "por": "admin"} 
+[OK ] E9 · Revisar vela con el agente detenido → HTTP 409 {"tipo": "agente_no_activo", "detalle": "El agente está 'detenido'; no se toman decisiones."} 
+[OK ] E9 · La posición se conserva al detener → HTTP None  BTC 0.0 → 0.0. Liquidar es un botón aparte (POST /api/control/liquidar); no se pulsa en la demo.
+
+======================================================================
+E6 · Saldo insuficiente (motor de riesgo real + reglas reales de MEXC)
+======================================================================
+[FALLA] E6 · COMPRAR con 3 USDT (mínimo del par 1.0, BTC 60,859.09) → HTTP None  Exposición 93.4 % ≤ límite 95 %.
+[OK ] E6 · Simulador: comprar 1 BTC con 100 USDT → HTTP None  Saldo insuficiente: se requieren 60,859.09 y hay 100.00.
+
+======================================================================
+Replay histórico (señal de t ejecutada en la apertura de t+1)
+======================================================================
+[OK ] REPLAY · Lanzar replay 2026-05-09 → 2026-11-24 (máx. 200 ciclos) → HTTP 200 {"aceptado": true, "mensaje": "Replay en curso; los resultados se guardan en una cuenta 'replay-…' separada."} 
+   replay replay-20261126-132137: 0 ciclos · 15 s
+   replay replay-20261126-132137: 1 ciclos · 30 s
+   replay replay-20261126-132137: 1 ciclos · 45 s
+   replay replay-20261126-132137: 2 ciclos · 60 s
+   replay replay-20261126-132137: 2 ciclos · 75 s
+   replay replay-20261126-132137: 2 ciclos · 90 s
+   replay replay-20261126-132137: 3 ciclos · 105 s
+   replay replay-20261126-132137: 4 ciclos · 120 s
+   replay replay-20261126-132137: 4 ciclos · 135 s
+   replay replay-20261126-132137: 4 ciclos · 151 s
+   replay replay-20261126-132137: 5 ciclos · 166 s
+   replay replay-20261126-132137: 5 ciclos · 181 s
+   replay replay-20261126-132137: 6 ciclos · 196 s
+   replay replay-20261126-132137: 6 ciclos · 211 s
+   replay replay-20261126-132137: 7 ciclos · 226 s
+   replay replay-20261126-132137: 7 ciclos · 241 s
+   replay replay-20261126-132137: 8 ciclos · 256 s
+   replay replay-20261126-132137: 8 ciclos · 271 s
+   replay replay-20261126-132137: 8 ciclos · 286 s
+   replay replay-20261126-132137: 9 ciclos · 301 s
+   replay replay-20261126-132137: 9 ciclos · 316 s
+   replay replay-20261126-132137: 10 ciclos · 331 s
+   replay replay-20261126-132137: 10 ciclos · 346 s
+   replay replay-20261126-132137: 11 ciclos · 361 s
+   replay replay-20261126-132137: 11 ciclos · 376 s
+   replay replay-20261126-132137: 12 ciclos · 391 s
+   replay replay-20261126-132137: 12 ciclos · 407 s
+   replay replay-20261126-132137: 13 ciclos · 422 s
+   replay replay-20261126-132137: 13 ciclos · 437 s
+   replay replay-20261126-132137: 13 ciclos · 452 s
+   replay replay-20261126-132137: 14 ciclos · 467 s
+   replay replay-20261126-132137: 14 ciclos · 482 s
+   replay replay-20261126-132137: 15 ciclos · 497 s
+   replay replay-20261126-132137: 15 ciclos · 512 s
+   replay replay-20261126-132137: 16 ciclos · 527 s
+   replay replay-20261126-132137: 16 ciclos · 542 s
+   replay replay-20261126-132137: 17 ciclos · 557 s
+   replay replay-20261126-132137: 17 ciclos · 572 s
+   replay replay-20261126-132137: 18 ciclos · 587 s
+   replay replay-20261126-132137: 18 ciclos · 602 s
+   replay replay-20261126-132137: 19 ciclos · 617 s
+   replay replay-20261126-132137: 19 ciclos · 632 s
+   replay replay-20261126-132137: 20 ciclos · 647 s
+   replay replay-20261126-132137: 20 ciclos · 662 s
+   replay replay-20261126-132137: 20 ciclos · 678 s
+   replay replay-20261126-132137: 21 ciclos · 693 s
+   replay replay-20261126-132137: 21 ciclos · 708 s
+   replay replay-20261126-132137: 22 ciclos · 723 s
+   replay replay-20261126-132137: 22 ciclos · 738 s
+   replay replay-20261126-132137: 23 ciclos · 753 s
+   replay replay-20261126-132137: 23 ciclos · 768 s
+   replay replay-20261126-132137: 24 ciclos · 783 s
+   replay replay-20261126-132137: 24 ciclos · 798 s
+   replay replay-20261126-132137: 25 ciclos · 813 s
+   replay replay-20261126-132137: 25 ciclos · 828 s
+   replay replay-20261126-132137: 26 ciclos · 843 s
+   replay replay-20261126-132137: 26 ciclos · 858 s
+   replay replay-20261126-132137: 27 ciclos · 873 s
+   replay replay-20261126-132137: 27 ciclos · 888 s
+   replay replay-20261126-132137: 28 ciclos · 904 s
+   replay replay-20261126-132137: 28 ciclos · 919 s
+   replay replay-20261126-132137: 29 ciclos · 934 s
+   replay replay-20261126-132137: 29 ciclos · 949 s
+   replay replay-20261126-132137: 29 ciclos · 964 s
+   replay replay-20261126-132137: 30 ciclos · 979 s
+   replay replay-20261126-132137: 30 ciclos · 994 s
+   replay replay-20261126-132137: 31 ciclos · 1009 s
+   replay replay-20261126-132137: 31 ciclos · 1024 s
+   replay replay-20261126-132137: 32 ciclos · 1039 s
+   replay replay-20261126-132137: 32 ciclos · 1054 s
+   replay replay-20261126-132137: 33 ciclos · 1069 s
+   replay replay-20261126-132137: 33 ciclos · 1084 s
+   replay replay-20261126-132137: 33 ciclos · 1099 s
+   replay replay-20261126-132137: 34 ciclos · 1114 s
+   replay replay-20261126-132137: 34 ciclos · 1129 s
+   replay replay-20261126-132137: 35 ciclos · 1144 s
+   replay replay-20261126-132137: 35 ciclos · 1159 s
+   replay replay-20261126-132137: 35 ciclos · 1175 s
+   replay replay-20261126-132137: 36 ciclos · 1190 s
+   replay replay-20261126-132137: 36 ciclos · 1205 s
+   replay replay-20261126-132137: 37 ciclos · 1220 s
+   replay replay-20261126-132137: 37 ciclos · 1235 s
+   replay replay-20261126-132137: 38 ciclos · 1250 s
+   replay replay-20261126-132137: 38 ciclos · 1265 s
+   replay replay-20261126-132137: 39 ciclos · 1280 s
+   replay replay-20261126-132137: 39 ciclos · 1295 s
+   replay replay-20261126-132137: 40 ciclos · 1310 s
+   replay replay-20261126-132137: 40 ciclos · 1325 s
+   replay replay-20261126-132137: 40 ciclos · 1340 s
+   replay replay-20261126-132137: 41 ciclos · 1355 s
+   replay replay-20261126-132137: 41 ciclos · 1370 s
+   replay replay-20261126-132137: 42 ciclos · 1385 s
+   replay replay-20261126-132137: 42 ciclos · 1400 s
+   replay replay-20261126-132137: 43 ciclos · 1415 s
+   replay replay-20261126-132137: 43 ciclos · 1430 s
+   replay replay-20261126-132137: 44 ciclos · 1446 s
+   replay replay-20261126-132137: 44 ciclos · 1461 s
+   replay replay-20261126-132137: 45 ciclos · 1476 s
+   replay replay-20261126-132137: 45 ciclos · 1491 s
+   replay replay-20261126-132137: 46 ciclos · 1506 s
+   replay replay-20261126-132137: 46 ciclos · 1521 s
+   replay replay-20261126-132137: 47 ciclos · 1536 s
+   replay replay-20261126-132137: 47 ciclos · 1551 s
+   replay replay-20261126-132137: 48 ciclos · 1566 s
+   replay replay-20261126-132137: 48 ciclos · 1581 s
+   replay replay-20261126-132137: 49 ciclos · 1596 s
+   replay replay-20261126-132137: 49 ciclos · 1611 s
+   replay replay-20261126-132137: 49 ciclos · 1626 s
+   replay replay-20261126-132137: 50 ciclos · 1641 s
+   replay replay-20261126-132137: 50 ciclos · 1656 s
+   replay replay-20261126-132137: 51 ciclos · 1671 s
+   replay replay-20261126-132137: 51 ciclos · 1687 s
+   replay replay-20261126-132137: 52 ciclos · 1702 s
+   replay replay-20261126-132137: 52 ciclos · 1717 s
+   replay replay-20261126-132137: 53 ciclos · 1732 s
+   replay replay-20261126-132137: 53 ciclos · 1747 s
+   replay replay-20261126-132137: 54 ciclos · 1762 s
+   replay replay-20261126-132137: 54 ciclos · 1777 s
+   replay replay-20261126-132137: 54 ciclos · 1792 s
+   replay replay-20261126-132137: 55 ciclos · 1807 s
+   replay replay-20261126-132137: 55 ciclos · 1822 s
+   replay replay-20261126-132137: 56 ciclos · 1837 s
+   replay replay-20261126-132137: 56 ciclos · 1852 s
+   replay replay-20261126-132137: 57 ciclos · 1867 s
+   replay replay-20261126-132137: 57 ciclos · 1882 s
+   replay replay-20261126-132137: 58 ciclos · 1897 s
+   replay replay-20261126-132137: 58 ciclos · 1913 s
+   replay replay-20261126-132137: 59 ciclos · 1928 s
+   replay replay-20261126-132137: 59 ciclos · 1943 s
+   replay replay-20261126-132137: 60 ciclos · 1958 s
+   replay replay-20261126-132137: 60 ciclos · 1973 s
+   replay replay-20261126-132137: 60 ciclos · 1988 s
+   replay replay-20261126-132137: 61 ciclos · 2003 s
+   replay replay-20261126-132137: 61 ciclos · 2018 s
+   replay replay-20261126-132137: 62 ciclos · 2033 s
+   replay replay-20261126-132137: 63 ciclos · 2048 s
+   replay replay-20261126-132137: 63 ciclos · 2063 s
+   replay replay-20261126-132137: 63 ciclos · 2078 s
+   replay replay-20261126-132137: 64 ciclos · 2093 s
+   replay replay-20261126-132137: 64 ciclos · 2108 s
+   replay replay-20261126-132137: 65 ciclos · 2123 s
+   replay replay-20261126-132137: 65 ciclos · 2139 s
+   replay replay-20261126-132137: 66 ciclos · 2154 s
+   replay replay-20261126-132137: 66 ciclos · 2169 s
+   replay replay-20261126-132137: 67 ciclos · 2184 s
+   replay replay-20261126-132137: 67 ciclos · 2199 s
+   replay replay-20261126-132137: 68 ciclos · 2214 s
+   replay replay-20261126-132137: 68 ciclos · 2229 s
+   replay replay-20261126-132137: 69 ciclos · 2244 s
+   replay replay-20261126-132137: 69 ciclos · 2259 s
+   replay replay-20261126-132137: 70 ciclos · 2274 s
+   replay replay-20261126-132137: 70 ciclos · 2289 s
+   replay replay-20261126-132137: 71 ciclos · 2304 s
+   replay replay-20261126-132137: 71 ciclos · 2319 s
+   replay replay-20261126-132137: 72 ciclos · 2334 s
+   replay replay-20261126-132137: 72 ciclos · 2349 s
+   replay replay-20261126-132137: 73 ciclos · 2364 s
+   replay replay-20261126-132137: 73 ciclos · 2379 s
+   replay replay-20261126-132137: 74 ciclos · 2395 s
+   replay replay-20261126-132137: 74 ciclos · 2410 s
+   replay replay-20261126-132137: 75 ciclos · 2425 s
+   replay replay-20261126-132137: 75 ciclos · 2440 s
+   replay replay-20261126-132137: 76 ciclos · 2455 s
+   replay replay-20261126-132137: 76 ciclos · 2470 s
+   replay replay-20261126-132137: 77 ciclos · 2485 s
+   replay replay-20261126-132137: 77 ciclos · 2500 s
+   replay replay-20261126-132137: 78 ciclos · 2515 s
+   replay replay-20261126-132137: 78 ciclos · 2530 s
+   replay replay-20261126-132137: 79 ciclos · 2545 s
+   replay replay-20261126-132137: 79 ciclos · 2560 s
+   replay replay-20261126-132137: 80 ciclos · 2575 s
+   replay replay-20261126-132137: 80 ciclos · 2590 s
+   replay replay-20261126-132137: 81 ciclos · 2606 s
+   replay replay-20261126-132137: 81 ciclos · 2621 s
+   replay replay-20261126-132137: 81 ciclos · 2636 s
+   replay replay-20261126-132137: 82 ciclos · 2651 s
+   replay replay-20261126-132137: 82 ciclos · 2666 s
+   replay replay-20261126-132137: 83 ciclos · 2681 s
+   replay replay-20261126-132137: 83 ciclos · 2696 s
+   replay replay-20261126-132137: 84 ciclos · 2711 s
+   replay replay-20261126-132137: 84 ciclos · 2726 s
+   replay replay-20261126-132137: 85 ciclos · 2741 s
+   replay replay-20261126-132137: 85 ciclos · 2756 s
+   replay replay-20261126-132137: 86 ciclos · 2771 s
+   replay replay-20261126-132137: 86 ciclos · 2786 s
+   replay replay-20261126-132137: 87 ciclos · 2801 s
+   replay replay-20261126-132137: 87 ciclos · 2817 s
+   replay replay-20261126-132137: 88 ciclos · 2832 s
+   replay replay-20261126-132137: 88 ciclos · 2847 s
+   replay replay-20261126-132137: 89 ciclos · 2862 s
+   replay replay-20261126-132137: 89 ciclos · 2877 s
+   replay replay-20261126-132137: 90 ciclos · 2892 s
+   replay replay-20261126-132137: 90 ciclos · 2907 s
+   replay replay-20261126-132137: 91 ciclos · 2922 s
+   replay replay-20261126-132137: 91 ciclos · 2937 s
+   replay replay-20261126-132137: 92 ciclos · 2952 s
+   replay replay-20261126-132137: 92 ciclos · 2967 s
+   replay replay-20261126-132137: 93 ciclos · 2982 s
+   replay replay-20261126-132137: 93 ciclos · 2997 s
+   replay replay-20261126-132137: 94 ciclos · 3012 s
+   replay replay-20261126-132137: 94 ciclos · 3027 s
+   replay replay-20261126-132137: 94 ciclos · 3043 s
+   replay replay-20261126-132137: 95 ciclos · 3058 s
+   replay replay-20261126-132137: 95 ciclos · 3073 s
+   replay replay-20261126-132137: 96 ciclos · 3088 s
+   replay replay-20261126-132137: 96 ciclos · 3103 s
+   replay replay-20261126-132137: 97 ciclos · 3118 s
+   replay replay-20261126-132137: 97 ciclos · 3133 s
+   replay replay-20261126-132137: 98 ciclos · 3148 s
+   replay replay-20261126-132137: 98 ciclos · 3163 s
+   replay replay-20261126-132137: 99 ciclos · 3178 s
+   replay replay-20261126-132137: 99 ciclos · 3193 s
+   replay replay-20261126-132137: 99 ciclos · 3208 s
+   replay replay-20261126-132137: 100 ciclos · 3223 s
+   replay replay-20261126-132137: 100 ciclos · 3238 s
+   replay replay-20261126-132137: 101 ciclos · 3254 s
+   replay replay-20261126-132137: 101 ciclos · 3269 s
+   replay replay-20261126-132137: 101 ciclos · 3284 s
+   replay replay-20261126-132137: 102 ciclos · 3299 s
+   replay replay-20261126-132137: 102 ciclos · 3314 s
+   replay replay-20261126-132137: 103 ciclos · 3329 s
+   replay replay-20261126-132137: 103 ciclos · 3344 s
+   replay replay-20261126-132137: 104 ciclos · 3359 s
+   replay replay-20261126-132137: 104 ciclos · 3374 s
+   replay replay-20261126-132137: 105 ciclos · 3389 s
+   replay replay-20261126-132137: 105 ciclos · 3404 s
+   replay replay-20261126-132137: 106 ciclos · 3419 s
+   replay replay-20261126-132137: 106 ciclos · 3434 s
+   replay replay-20261126-132137: 107 ciclos · 3449 s
+   replay replay-20261126-132137: 107 ciclos · 3465 s
+   replay replay-20261126-132137: 108 ciclos · 3480 s
+   replay replay-20261126-132137: 108 ciclos · 3495 s
+   replay replay-20261126-132137: 109 ciclos · 3510 s
+   replay replay-20261126-132137: 109 ciclos · 3525 s
+   replay replay-20261126-132137: 110 ciclos · 3540 s
+   replay replay-20261126-132137: 110 ciclos · 3555 s
+   replay replay-20261126-132137: 111 ciclos · 3570 s
+   replay replay-20261126-132137: 111 ciclos · 3585 s
+   replay replay-20261126-132137: 111 ciclos · 3600 s
+   replay replay-20261126-132137: 112 ciclos · 3615 s
+   replay replay-20261126-132137: 112 ciclos · 3630 s
+   replay replay-20261126-132137: 113 ciclos · 3645 s
+   replay replay-20261126-132137: 113 ciclos · 3660 s
+   replay replay-20261126-132137: 114 ciclos · 3676 s
+   replay replay-20261126-132137: 114 ciclos · 3691 s
+   replay replay-20261126-132137: 115 ciclos · 3706 s
+   replay replay-20261126-132137: 115 ciclos · 3721 s
+   replay replay-20261126-132137: 116 ciclos · 3736 s
+   replay replay-20261126-132137: 116 ciclos · 3751 s
+   replay replay-20261126-132137: 117 ciclos · 3766 s
+   replay replay-20261126-132137: 117 ciclos · 4001 s
+   replay replay-20261126-132137: 117 ciclos · 4016 s
+   replay replay-20261126-132137: 118 ciclos · 4031 s
+   replay replay-20261126-132137: 118 ciclos · 4046 s
+   replay replay-20261126-132137: 119 ciclos · 4061 s
+   replay replay-20261126-132137: 119 ciclos · 4076 s
+   replay replay-20261126-132137: 120 ciclos · 4091 s
+   replay replay-20261126-132137: 120 ciclos · 4106 s
+   replay replay-20261126-132137: 121 ciclos · 4121 s
+   replay replay-20261126-132137: 122 ciclos · 4136 s
+   replay replay-20261126-132137: 122 ciclos · 4151 s
+   replay replay-20261126-132137: 122 ciclos · 4166 s
+   replay replay-20261126-132137: 123 ciclos · 4181 s
+   replay replay-20261126-132137: 123 ciclos · 4196 s
+   replay replay-20261126-132137: 124 ciclos · 4212 s
+   replay replay-20261126-132137: 124 ciclos · 4227 s
+   replay replay-20261126-132137: 125 ciclos · 4242 s
+   replay replay-20261126-132137: 125 ciclos · 4257 s
+   replay replay-20261126-132137: 126 ciclos · 4272 s
+   replay replay-20261126-132137: 126 ciclos · 4287 s
+   replay replay-20261126-132137: 126 ciclos · 4302 s
+   replay replay-20261126-132137: 127 ciclos · 4317 s
+   replay replay-20261126-132137: 127 ciclos · 4332 s
+   replay replay-20261126-132137: 128 ciclos · 4347 s
+   replay replay-20261126-132137: 128 ciclos · 4362 s
+   replay replay-20261126-132137: 129 ciclos · 4377 s
+   replay replay-20261126-132137: 129 ciclos · 4392 s
+   replay replay-20261126-132137: 130 ciclos · 4408 s
+   replay replay-20261126-132137: 130 ciclos · 4423 s
+   replay replay-20261126-132137: 131 ciclos · 4438 s
+   replay replay-20261126-132137: 131 ciclos · 4453 s
+   replay replay-20261126-132137: 131 ciclos · 4468 s
+   replay replay-20261126-132137: 132 ciclos · 4483 s
+   replay replay-20261126-132137: 132 ciclos · 4498 s
+   replay replay-20261126-132137: 133 ciclos · 4513 s
+   replay replay-20261126-132137: 133 ciclos · 4528 s
+   replay replay-20261126-132137: 134 ciclos · 4543 s
+   replay replay-20261126-132137: 134 ciclos · 4558 s
+   replay replay-20261126-132137: 135 ciclos · 4573 s
+   replay replay-20261126-132137: 135 ciclos · 4588 s
+   replay replay-20261126-132137: 135 ciclos · 4604 s
+   replay replay-20261126-132137: 136 ciclos · 4619 s
+   replay replay-20261126-132137: 136 ciclos · 4634 s
+   replay replay-20261126-132137: 136 ciclos · 4649 s
+   replay replay-20261126-132137: 137 ciclos · 4664 s
+   replay replay-20261126-132137: 137 ciclos · 4679 s
+   replay replay-20261126-132137: 138 ciclos · 4694 s
+   replay replay-20261126-132137: 138 ciclos · 4709 s
+   replay replay-20261126-132137: 139 ciclos · 4724 s
+   replay replay-20261126-132137: 139 ciclos · 4739 s
+   replay replay-20261126-132137: 140 ciclos · 4754 s
+   replay replay-20261126-132137: 140 ciclos · 4769 s
+   replay replay-20261126-132137: 141 ciclos · 4785 s
+   replay replay-20261126-132137: 141 ciclos · 4800 s
+   replay replay-20261126-132137: 142 ciclos · 4815 s
+   replay replay-20261126-132137: 142 ciclos · 4830 s
+   replay replay-20261126-132137: 142 ciclos · 4845 s
+   replay replay-20261126-132137: 143 ciclos · 4860 s
+   replay replay-20261126-132137: 143 ciclos · 4875 s
+   replay replay-20261126-132137: 144 ciclos · 4890 s
+   replay replay-20261126-132137: 144 ciclos · 4905 s
+   replay replay-20261126-132137: 145 ciclos · 4920 s
+   replay replay-20261126-132137: 145 ciclos · 4935 s
+   replay replay-20261126-132137: 146 ciclos · 4951 s
+   replay replay-20261126-132137: 146 ciclos · 4966 s
+   replay replay-20261126-132137: 147 ciclos · 4981 s
+   replay replay-20261126-132137: 147 ciclos · 4996 s
+   replay replay-20261126-132137: 148 ciclos · 5011 s
+   replay replay-20261126-132137: 148 ciclos · 5026 s
+   replay replay-20261126-132137: 149 ciclos · 5041 s
+   replay replay-20261126-132137: 149 ciclos · 5056 s
+   replay replay-20261126-132137: 150 ciclos · 5071 s
+   replay replay-20261126-132137: 150 ciclos · 5086 s
+   replay replay-20261126-132137: 150 ciclos · 5257 s
+   replay replay-20261126-132137: 151 ciclos · 5272 s
+   replay replay-20261126-132137: 151 ciclos · 5287 s
+   replay replay-20261126-132137: 152 ciclos · 5303 s
+   replay replay-20261126-132137: 152 ciclos · 5318 s
+   replay replay-20261126-132137: 153 ciclos · 5333 s
+   replay replay-20261126-132137: 153 ciclos · 5348 s
+   replay replay-20261126-132137: 154 ciclos · 5363 s
+   replay replay-20261126-132137: 154 ciclos · 5378 s
+   replay replay-20261126-132137: 155 ciclos · 5393 s
+   replay replay-20261126-132137: 155 ciclos · 5408 s
+   replay replay-20261126-132137: 156 ciclos · 5423 s
+   replay replay-20261126-132137: 156 ciclos · 5438 s
+   replay replay-20261126-132137: 157 ciclos · 5453 s
+   replay replay-20261126-132137: 157 ciclos · 5469 s
+   replay replay-20261126-132137: 158 ciclos · 5484 s
+   replay replay-20261126-132137: 158 ciclos · 6011 s
+   replay replay-20261126-132137: 158 ciclos · 6026 s
+   replay replay-20261126-132137: 159 ciclos · 6041 s
+   replay replay-20261126-132137: 159 ciclos · 6056 s
+   replay replay-20261126-132137: 160 ciclos · 6071 s
+   replay replay-20261126-132137: 161 ciclos · 6086 s
+   replay replay-20261126-132137: 161 ciclos · 6101 s
+   replay replay-20261126-132137: 162 ciclos · 6116 s
+   replay replay-20261126-132137: 162 ciclos · 6131 s
+   replay replay-20261126-132137: 162 ciclos · 6147 s
+   replay replay-20261126-132137: 163 ciclos · 6162 s
+   replay replay-20261126-132137: 163 ciclos · 6177 s
+   replay replay-20261126-132137: 164 ciclos · 6192 s
+   replay replay-20261126-132137: 164 ciclos · 6207 s
+   replay replay-20261126-132137: 165 ciclos · 6222 s
+   replay replay-20261126-132137: 165 ciclos · 6237 s
+   replay replay-20261126-132137: 166 ciclos · 6252 s
+   replay replay-20261126-132137: 166 ciclos · 6267 s
+   replay replay-20261126-132137: 167 ciclos · 6282 s
+   replay replay-20261126-132137: 167 ciclos · 6297 s
+   replay replay-20261126-132137: 168 ciclos · 6312 s
+   replay replay-20261126-132137: 168 ciclos · 6328 s
+   replay replay-20261126-132137: 169 ciclos · 6343 s
+   replay replay-20261126-132137: 169 ciclos · 6358 s
+   replay replay-20261126-132137: 170 ciclos · 6373 s
+   replay replay-20261126-132137: 170 ciclos · 6388 s
+   replay replay-20261126-132137: 171 ciclos · 6403 s
+   replay replay-20261126-132137: 171 ciclos · 6418 s
+   replay replay-20261126-132137: 172 ciclos · 6433 s
+   replay replay-20261126-132137: 172 ciclos · 6448 s
+   replay replay-20261126-132137: 173 ciclos · 6464 s
+   replay replay-20261126-132137: 173 ciclos · 6479 s
+   replay replay-20261126-132137: 174 ciclos · 6494 s
+   replay replay-20261126-132137: 174 ciclos · 6509 s
+   replay replay-20261126-132137: 175 ciclos · 6524 s
+   replay replay-20261126-132137: 175 ciclos · 6539 s
+   replay replay-20261126-132137: 175 ciclos · 6554 s
+   replay replay-20261126-132137: 175 ciclos · 6569 s
+   replay replay-20261126-132137: 175 ciclos · 6584 s
+   replay replay-20261126-132137: 175 ciclos · 6600 s
+   replay replay-20261126-132137: 175 ciclos · 6615 s
+   replay replay-20261126-132137: 175 ciclos · 6630 s
+   replay replay-20261126-132137: 176 ciclos · 6645 s
+   replay replay-20261126-132137: 176 ciclos · 6660 s
+   replay replay-20261126-132137: 177 ciclos · 6675 s
+   replay replay-20261126-132137: 177 ciclos · 6690 s
+   replay replay-20261126-132137: 177 ciclos · 6705 s
+   replay replay-20261126-132137: 178 ciclos · 6720 s
+   replay replay-20261126-132137: 178 ciclos · 6735 s
+   replay replay-20261126-132137: 179 ciclos · 6750 s
+   replay replay-20261126-132137: 179 ciclos · 6766 s
+   replay replay-20261126-132137: 180 ciclos · 6781 s
+   replay replay-20261126-132137: 180 ciclos · 6796 s
+   replay replay-20261126-132137: 180 ciclos · 6811 s
+   replay replay-20261126-132137: 181 ciclos · 6826 s
+   replay replay-20261126-132137: 181 ciclos · 6841 s
+   replay replay-20261126-132137: 182 ciclos · 6856 s
+   replay replay-20261126-132137: 182 ciclos · 6871 s
+   replay replay-20261126-132137: 183 ciclos · 6886 s
+   replay replay-20261126-132137: 183 ciclos · 6901 s
+   replay replay-20261126-132137: 184 ciclos · 6917 s
+   replay replay-20261126-132137: 184 ciclos · 6932 s
+   replay replay-20261126-132137: 185 ciclos · 6947 s
+   replay replay-20261126-132137: 185 ciclos · 6962 s
+   replay replay-20261126-132137: 185 ciclos · 6977 s
+   replay replay-20261126-132137: 186 ciclos · 6992 s
+   replay replay-20261126-132137: 186 ciclos · 7007 s
+   replay replay-20261126-132137: 187 ciclos · 7022 s
+   replay replay-20261126-132137: 188 ciclos · 7037 s
+   replay replay-20261126-132137: 188 ciclos · 7053 s
+   replay replay-20261126-132137: 188 ciclos · 7068 s
+   replay replay-20261126-132137: 189 ciclos · 7083 s
+   replay replay-20261126-132137: 189 ciclos · 7098 s
+   replay replay-20261126-132137: 190 ciclos · 7113 s
+   replay replay-20261126-132137: 190 ciclos · 7128 s
+   replay replay-20261126-132137: 191 ciclos · 7143 s
+   replay replay-20261126-132137: 191 ciclos · 7158 s
+   replay replay-20261126-132137: 192 ciclos · 7174 s
+   replay replay-20261126-132137: 192 ciclos · 7189 s
+   replay replay-20261126-132137: 193 ciclos · 7204 s
+   replay replay-20261126-132137: 193 ciclos · 7219 s
+   replay replay-20261126-132137: 194 ciclos · 7234 s
+   replay replay-20261126-132137: 194 ciclos · 7249 s
+   replay replay-20261126-132137: 195 ciclos · 7264 s
+   replay replay-20261126-132137: 195 ciclos · 7279 s
+   replay replay-20261126-132137: 195 ciclos · 7294 s
+   replay replay-20261126-132137: 196 ciclos · 7310 s
+   replay replay-20261126-132137: 196 ciclos · 7325 s
+   replay replay-20261126-132137: 197 ciclos · 7340 s
+   replay replay-20261126-132137: 197 ciclos · 7355 s
+   replay replay-20261126-132137: 198 ciclos · 7370 s
+   replay replay-20261126-132137: 198 ciclos · 7385 s
+   replay replay-20261126-132137: 199 ciclos · 7400 s
+   replay replay-20261126-132137: 199 ciclos · 7415 s
+   replay replay-20261126-132137: 200 ciclos · 7431 s
+[OK ] REPLAY · Replay terminado → HTTP None  200 ciclos en 7431 s; errores: 0 
+
+======================================================================
+Pruebas automáticas (pytest -v)
+======================================================================
+[OK ] PYTEST · pytest -v (9 errores con dobles + controles) → HTTP None  ============================= 40 passed in 4.60s ==============================
+
+Evidencia guardada en C:\Users\Victor Gabriel\Desktop\tradebot\evidencia\demo_20261126-0708.md
+
+======================================================================
+FIN · 26 pasos · 1 con falla
+======================================================================

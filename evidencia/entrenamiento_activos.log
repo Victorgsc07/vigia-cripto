@@ -1,0 +1,123 @@
+
+=== BTCUSDT === modelo oficial de la práctica (T4); no se reentrena.
+
+=== ETHUSDT ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795711639.477122   42572 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795711645.671397   42572 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\Victor Gabriel\Desktop\tradebot\backend\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+   LSTM semilla 1: 41 épocas en 28.76 s
+   LSTM semilla 2: 41 épocas en 31.17 s
+   LSTM semilla 3: 64 épocas en 44.87 s
+   VA RMSE  cero 0.03827 · lineal 0.03835 · LSTM 0.03805
+   TE RMSE  cero 0.03229 · LSTM 0.03223 · regla -38.69 % vs comprar y mantener -60.85 % → CON VENTAJA
+
+=== SOLUSDT ===
+   LSTM semilla 1: 39 épocas en 23.89 s
+   LSTM semilla 2: 40 épocas en 21.8 s
+   LSTM semilla 3: 42 épocas en 27.19 s
+   VA RMSE  cero 0.04592 · lineal 0.04661 · LSTM 0.04574
+   TE RMSE  cero 0.03226 · LSTM 0.03211 · regla -4.81 % vs comprar y mantener -45.63 % → CON VENTAJA
+
+=== XRPUSDT ===
+   LSTM semilla 1: 52 épocas en 30.0 s
+   LSTM semilla 2: 45 épocas en 26.08 s
+   LSTM semilla 3: 45 épocas en 27.44 s
+   VA RMSE  cero 0.04984 · lineal 0.04957 · LSTM 0.04904
+   TE RMSE  cero 0.03380 · LSTM 0.03309 · regla -19.21 % vs comprar y mantener -60.7 % → CON VENTAJA
+
+=== BNBUSDT ===
+   LSTM semilla 1: 21 épocas en 16.03 s
+   LSTM semilla 2: 21 épocas en 17.84 s
+   LSTM semilla 3: 21 épocas en 15.83 s
+   VA RMSE  cero 0.02489 · lineal 0.02497 · LSTM 0.02482
+   TE RMSE  cero 0.02661 · LSTM 0.02691 · regla -46.12 % vs comprar y mantener -46.12 % → sin ventaja
+
+=== DOGEUSDT ===
+   LSTM semilla 1: 26 épocas en 18.64 s
+   LSTM semilla 2: 25 épocas en 18.43 s
+   LSTM semilla 3: 25 épocas en 18.39 s
+   VA RMSE  cero 0.05159 · lineal 0.05203 · LSTM 0.05131
+   TE RMSE  cero 0.03697 · LSTM 0.03743 · regla -78.94 % vs comprar y mantener -78.94 % → sin ventaja
+
+=== ADAUSDT ===
+   LSTM semilla 1: 30 épocas en 21.45 s
+   LSTM semilla 2: 29 épocas en 20.63 s
+   LSTM semilla 3: 62 épocas en 36.76 s
+   VA RMSE  cero 0.06075 · lineal 0.06086 · LSTM 0.06039
+   TE RMSE  cero 0.03925 · LSTM 0.03928 · regla -39.38 % vs comprar y mantener -77.04 % → sin ventaja
+
+=== TRXUSDT ===
+   LSTM semilla 1: 22 épocas en 16.67 s
+   LSTM semilla 2: 43 épocas en 27.97 s
+   LSTM semilla 3: 25 épocas en 18.29 s
+   VA RMSE  cero 0.05419 · lineal 0.05425 · LSTM 0.05407
+   TE RMSE  cero 0.01367 · LSTM 0.01375 · regla -3.79 % vs comprar y mantener -10.24 % → sin ventaja
+
+=== LINKUSDT ===
+   LSTM semilla 1: 21 épocas en 15.55 s
+   LSTM semilla 2: 28 épocas en 19.69 s
+   LSTM semilla 3: 24 épocas en 16.27 s
+   VA RMSE  cero 0.05268 · lineal 0.05323 · LSTM 0.05252
+   TE RMSE  cero 0.03517 · LSTM 0.03518 · regla -45.12 % vs comprar y mantener -48.16 % → sin ventaja
+
+=== AVAXUSDT ===
+   LSTM semilla 1: 62 épocas en 35.58 s
+   LSTM semilla 2: 38 épocas en 19.01 s
+   LSTM semilla 3: 21 épocas en 13.99 s
+   VA RMSE  cero 0.04577 · lineal 0.04582 · LSTM 0.04558
+   TE RMSE  cero 0.03676 · LSTM 0.03685 · regla -3.47 % vs comprar y mantener -30.99 % → sin ventaja
+
+=== LTCUSDT ===
+   LSTM semilla 1: 22 épocas en 17.06 s
+   LSTM semilla 2: 27 épocas en 19.96 s
+   LSTM semilla 3: 37 épocas en 25.86 s
+   VA RMSE  cero 0.04082 · lineal 0.04109 · LSTM 0.04069
+   TE RMSE  cero 0.03215 · LSTM 0.03217 · regla -25.1 % vs comprar y mantener -60.7 % → sin ventaja
+
+=== DOTUSDT ===
+   LSTM semilla 1: 45 épocas en 26.62 s
+   LSTM semilla 2: 38 épocas en 24.0 s
+   LSTM semilla 3: 48 épocas en 27.07 s
+   VA RMSE  cero 0.04456 · lineal 0.04541 · LSTM 0.04439
+   TE RMSE  cero 0.04250 · LSTM 0.04241 · regla -24.17 % vs comprar y mantener -64.09 % → CON VENTAJA
+
+=== BCHUSDT ===
+   LSTM semilla 1: 21 épocas en 16.55 s
+   LSTM semilla 2: 21 épocas en 15.75 s
+   LSTM semilla 3: 21 épocas en 17.54 s
+   VA RMSE  cero 0.04014 · lineal 0.04040 · LSTM 0.04011
+   TE RMSE  cero 0.04029 · LSTM 0.04045 · regla -65.42 % vs comprar y mantener -65.42 % → sin ventaja
+
+=== XLMUSDT ===
+   LSTM semilla 1: 42 épocas en 28.14 s
+   LSTM semilla 2: 35 épocas en 23.19 s
+   LSTM semilla 3: 38 épocas en 25.83 s
+   VA RMSE  cero 0.06195 · lineal 0.06274 · LSTM 0.06102
+   TE RMSE  cero 0.04008 · LSTM 0.03978 · regla 23.18 % vs comprar y mantener -58.59 % → CON VENTAJA
+
+=== UNIUSDT ===
+   LSTM semilla 1: 21 épocas en 15.95 s
+   LSTM semilla 2: 25 épocas en 17.32 s
+   LSTM semilla 3: 40 épocas en 25.95 s
+   VA RMSE  cero 0.05936 · lineal 0.06062 · LSTM 0.05933
+   TE RMSE  cero 0.04696 · LSTM 0.04703 · regla -15.39 % vs comprar y mantener -18.05 % → sin ventaja
+
+================ RESUMEN ================
+ETHUSDT · OK · True · -38.69 · -60.85
+SOLUSDT · OK · True · -4.81 · -45.63
+XRPUSDT · OK · True · -19.21 · -60.7
+BNBUSDT · OK · False · -46.12 · -46.12
+DOGEUSDT · OK · False · -78.94 · -78.94
+ADAUSDT · OK · False · -39.38 · -77.04
+TRXUSDT · OK · False · -3.79 · -10.24
+LINKUSDT · OK · False · -45.12 · -48.16
+AVAXUSDT · OK · False · -3.47 · -30.99
+LTCUSDT · OK · False · -25.1 · -60.7
+DOTUSDT · OK · True · -24.17 · -64.09
+BCHUSDT · OK · False · -65.42 · -65.42
+XLMUSDT · OK · True · 23.18 · -58.59
+UNIUSDT · OK · False · -15.39 · -18.05
