@@ -38,4 +38,4 @@ tests/test_modelo.py::test_pocas_velas PASSED                            [ 93%]
 tests/test_modelo.py::test_mapa_neuronal_coincide_con_keras PASSED       [ 96%]
 tests/test_modelo.py::test_lote_igual_a_dia_por_dia_sin_informacion_futura PASSED [100%]
 
-============================= 33 passed in 10.03s =============================
+============================= 33 passed in 22.47s =============================

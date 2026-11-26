@@ -138,7 +138,16 @@ async def ciclo_vida(_app: FastAPI):
     tarea.cancel()
 
 
-app = FastAPI(title="Vigía Cripto — asesor y laboratorio de criptoactivos", version="1.3.0", lifespan=ciclo_vida)
+class RespuestaJSON(JSONResponse):
+    """JSON estricto en TODAS las respuestas: NaN/inf (p. ej. un indicador aún sin historia) se envían como null
+    en lugar de romper la respuesta con «Out of range float values are not JSON compliant»."""
+
+    def render(self, content) -> bytes:
+        return json.dumps(_sin_nan(content), ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
+
+
+app = FastAPI(title="Vigía Cripto — asesor y laboratorio de criptoactivos", version="1.3.0", lifespan=ciclo_vida,
+              default_response_class=RespuestaJSON)
 app.add_middleware(CORSMiddleware, allow_origins=list(cfg.origenes_cors), allow_credentials=False,
                    allow_methods=["GET", "POST", "PUT"], allow_headers=["Authorization", "Content-Type", "X-API-Key"])
 

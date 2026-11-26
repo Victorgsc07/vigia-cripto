@@ -31,7 +31,7 @@ export function OperacionesPnl({ refresco, alError, cuentaInicial = "live", repl
   const { ordenadas, cabecera } = useOrden(pnl?.operaciones ?? [], "n", extraer);
   const extraerCta = useCallback((c: CuentaPnl, k: string) =>
     (k === "pnl" ? c.pnl_total_pct : k === "ops" ? c.operaciones_cerradas : k === "win" ? c.win_rate_pct : c.simbolo), []);
-  const conDatos = todas.filter((c) => c.operaciones_cerradas > 0 || Math.abs(c.pnl_total) > 0.005);
+  const conDatos = todas.filter((c) => c.operaciones_cerradas > 0);
   const orden = useOrden(conDatos, "pnl", extraerCta);
   const totalOps = conDatos.reduce((s, c) => s + c.operaciones_cerradas, 0);
   const enCurso = !!replay?.en_curso;

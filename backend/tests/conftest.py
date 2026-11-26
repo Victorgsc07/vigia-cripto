@@ -99,7 +99,7 @@ class SesionOllamaFalsa:
         if paso in ("COMPRAR", "VENDER", "MANTENER"):
             datos = _json_ctx(contexto)
             contenido = _dump({"accion": paso, "simbolo": datos["simbolo"], "fecha_vela": datos["fecha_vela"],
-                               "justificacion": f"Pronóstico {datos['pronostico_rendimiento_siguiente']}"})
+                               "justificacion": f"Pronóstico {datos['pronostico_manana_pct']} %"})
         else:
             contenido = paso                            # texto arbitrario (JSON inválido)
         return Respuesta(200, {"model": "falso", "message": {"role": "assistant", "content": contenido}})

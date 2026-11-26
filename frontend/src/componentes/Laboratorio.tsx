@@ -105,7 +105,7 @@ export function Laboratorio({ activos, sinModelo, precios, replayEnCurso, alEleg
                     {a.modelo.con_ventaja ? "con ventaja" : "sin ventaja"}</span> : "—"}</td>
                   <td>{a.modelo ? <><span className={signo(a.modelo.regla_te_pct)}>{pct(a.modelo.regla_te_pct, 1)}</span>
                     <span className="tenue"> vs {pct(a.modelo.byh_te_pct, 1)}</span></> : "—"}</td>
-                  <td className={signo(a.pnl?.pnl_total)}>{a.pnl && (a.pnl.operaciones_cerradas > 0 || Math.abs(a.pnl.pnl_total) > 0.005) ? `${pct(a.pnl.pnl_total_pct)} · ${a.pnl.operaciones_cerradas}` : "—"}</td>
+                  <td className={signo(a.pnl?.pnl_total)}>{a.pnl && a.pnl.operaciones_cerradas > 0 ? `${pct(a.pnl.pnl_total_pct)} · ${a.pnl.operaciones_cerradas}` : "—"}</td>
                   <td>{a.ultima_oportunidad ? <span className="insignia corriendo">{a.ultima_oportunidad.fecha_vela}</span> : "—"}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     <button className="secundario" disabled={!a.modelo || replayEnCurso} onClick={() => replayRapido(a)}

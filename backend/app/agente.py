@@ -144,12 +144,12 @@ class Agente:
         patrimonio = cartera["efectivo"] + cartera["cantidad"] * ultima["close"]
         r = [velas[i]["close"] / velas[i - 1]["close"] - 1 for i in range(len(velas) - 5, len(velas))]
         ind = {k: (round(v, 6) if v is not None else None) for k, v in pred["indicadores"].items()}
-        posicion = {"cantidad": round(cartera["cantidad"], 8), "efectivo": round(cartera["efectivo"], 2),
-                    "patrimonio": round(patrimonio, 2), "en_posicion": cartera["cantidad"] > 0}
+        # Al LLM no se le dan montos de dinero: solo si la señal anterior sigue abierta. Las cifras van en porcentaje.
+        posicion = {"senal_de_compra_abierta": cartera["cantidad"] > 0}
         contexto = {
             "simbolo": self.cfg.simbolo, "fecha_vela": fecha_vela, "cierre": ultima["close"],
-            "pronostico_rendimiento_siguiente": round(pred["pronostico"], 6), "senal_modelo": pred["senal_modelo"],
-            "umbral_delta": pred["delta"], "rendimientos_ultimos_5": [round(x, 6) for x in r],
+            "pronostico_manana_pct": round(100 * pred["pronostico"], 3), "senal_modelo": pred["senal_modelo"],
+            "umbral_compra_pct": round(100 * pred["delta"], 3), "rendimientos_ultimos_5_dias_pct": [round(100 * x, 2) for x in r],
             "indicadores": ind, "posicion": posicion,
             "acciones_validas": ["MANTENER", "VENDER"] if cartera["cantidad"] > 0 else ["MANTENER", "COMPRAR"],
         }
@@ -157,10 +157,10 @@ class Agente:
                             "nota": "Solo lectura: el LLM no puede modificarlos."}
         herramientas = {
             "consultar_pronostico": ("Pronóstico del modelo y su señal (solo lectura)",
-                                     lambda: {"pronostico": contexto["pronostico_rendimiento_siguiente"],
-                                              "senal_modelo": pred["senal_modelo"], "delta": pred["delta"]}),
+                                     lambda: {"pronostico_manana_pct": contexto["pronostico_manana_pct"],
+                                              "senal_modelo": pred["senal_modelo"], "umbral_compra_pct": contexto["umbral_compra_pct"]}),
             "consultar_indicadores": ("Indicadores técnicos de la vela (solo lectura)", lambda: ind),
-            "consultar_posicion": ("Efectivo, cantidad y patrimonio simulados (solo lectura)", lambda: posicion),
+            "consultar_posicion": ("Si la señal de compra anterior sigue abierta (solo lectura)", lambda: posicion),
             "consultar_limites_riesgo": ("Límites de riesgo vigentes (solo lectura)", lambda: limites_publicos),
         }
 

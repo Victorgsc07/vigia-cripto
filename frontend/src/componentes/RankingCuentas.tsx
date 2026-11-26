@@ -3,7 +3,7 @@ import { signo } from "../util";
 
 /** Resultado (%) de seguir las señales de cada activo, de mejor a peor. Sin dinero. */
 export function RankingCuentas({ cuentas, alElegir }: { cuentas: CuentaPnl[]; alElegir: (cuenta: string) => void }) {
-  const conMovimiento = cuentas.filter((c) => c.operaciones_cerradas > 0 || Math.abs(c.pnl_total) > 0.005)
+  const conMovimiento = cuentas.filter((c) => c.operaciones_cerradas > 0)
     .sort((a, b) => b.pnl_total_pct - a.pnl_total_pct).slice(0, 8);
   const tope = Math.max(1, ...conMovimiento.map((c) => Math.abs(c.pnl_total_pct)));
   return (
