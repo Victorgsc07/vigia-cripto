@@ -39,14 +39,14 @@ Cada día, al cerrar la vela diaria, el bot repite este ciclo para cada activo:
 4. **Aplica controles de riesgo** deterministas: el LLM nunca puede saltárselos.
 5. **Simula la ejecución** en su cuenta Paper (`lab-<ACTIVO>`), con deslizamiento, precisión y mínimo del par, en **una sola transacción** SQLite.
 6. **Avisa** si hay oportunidad: modelo (señal COMPRAR) + LLM (COMPRAR) + riesgo (aprobada) coinciden.
-7. **Muestra** todo en el panel y espera la siguiente vela o una acción del usuario (iniciar, pausar, detener, liquidar).
+7. **Muestra** todo en el panel y espera la siguiente vela o una acción del usuario (iniciar, pausar, detener o revisar la vela ahora).
 
 Además, el **replay** repite el ciclo sobre datos históricos en cuentas separadas `replay-…` (identificadas como tales), con LLM o en modo rápido «solo modelo», para evaluar y comparar estrategias.
 
 ## Arquitectura
 ```
                     ┌──────────────────────────── navegador: http://localhost:8000 ────────────────────────────┐
-                    │  Panel React + TypeScript: Resumen · Laboratorio · Activo · PnL · Avisos · Evaluación    │
+                    │  Panel React + TypeScript: 8 pestañas (Resumen, Laboratorio, Señales…)                   │
                     └──────────────────────────────────────┬───────────────────────────────────────────────────┘
                                                            │ token de sesión (en memoria)
 ┌──────────────────────────────────────────────────────────▼──────────────────────────────────────────────────┐
@@ -94,13 +94,13 @@ Para agregar o quitar activos, edita **`activos.txt`**, corre `entrenar_activos.
 ## El panel
 | Pestaña | Qué muestra |
 |---|---|
-| **Resumen** | **Mapa de señales**: los 15 activos ordenados por su pronóstico para mañana (verde = sube, rojo = baja; borde = modelo con ventaja; punto = aviso). Ranking de operaciones y PnL, avisos recientes, decisión del día de BTC y límites de riesgo |
-| **Laboratorio** | Tabla de los 15 activos con precio en vivo, variación 24 h, pronóstico, señal del modelo / LLM, calidad del modelo, prueba (regla vs comprar y mantener) y PnL. Ordenable por columna, filtros (*con ventaja*, *señal COMPRAR*, *con avisos*), búsqueda y **Replay rápido** por activo |
+| **Resumen** | **Mapa de señales**: los 15 activos ordenados por su pronóstico para mañana (verde = sube, rojo = baja; borde = modelo con ventaja; punto = aviso). Ranking de historiales con su resultado en %, avisos recientes y decisión del día de BTC |
+| **Laboratorio** | Tabla de los 15 activos con precio en vivo, variación 24 h, pronóstico, señal del modelo / LLM, calidad del modelo, prueba (regla vs comprar y mantener) y resultado en %. Ordenable por columna, filtros (*con ventaja*, *señal COMPRAR*, *con avisos*), búsqueda y **Replay rápido** por activo |
 | **Cómo decide** | **Mapa neuronal** con valores reales del activo elegido: los 20 rendimientos de entrada, la **memoria de la LSTM** (16 neuronas × 20 días, calculada paso a paso y verificada contra Keras), la capa densa de 8 neuronas, la salida de cada una de las 3 redes, su promedio y la cadena completa *pronóstico → umbral → señal → LLM → riesgo → resultado*. Deslizador para recorrer los días y tooltips en cada neurona |
-| **Activo** | Detalle de un activo: precio en vivo, **gráfica de velas** con compras ▲ y ventas ▼ y tooltip por día (OHLC, pronóstico, decisión), métricas del modelo, PnL y operaciones de la cuenta elegida (en vivo o cualquier replay) |
+| **Activo** | Detalle de un activo: precio en vivo, **gráfica de velas** con compras ▲ y ventas ▼ y tooltip por día (OHLC, pronóstico, decisión), métricas del modelo e historial de señales en % de la cuenta elegida (en vivo o cualquier replay) |
 | **Historial de señales** (operaciones y PnL) | Cada **operación** es una señal de compra y su salida; su **resultado (PnL) se expresa en %**. Tabla de todos los historiales (en vivo y pruebas históricas), botón **«Calcular señales de los 15 activos»** (repite el periodo de prueba de cada activo con la regla de su modelo), y por historial: resultado acumulado, señales, aciertos, mejor/peor señal, señal abierta, curva del rendimiento acumulado y tabla de señales ordenable |
 | **Avisos** | Historial de oportunidades y por dónde se avisó; activar notificaciones del navegador y «Probar aviso» |
-| **Evaluación** | Lanzar replays (activo, fechas, con o sin LLM) y comparar **agente con LLM / modelo sin LLM / comprar y mantener** con rendimiento, drawdown, win rate, operaciones, latencia del LLM y acciones rechazadas |
+| **Evaluación** | Lanzar replays (activo, fechas, con o sin LLM) y comparar **agente con LLM / modelo sin LLM / comprar y mantener** con rendimiento, drawdown, aciertos, señales, latencia del LLM y acciones rechazadas |
 | **Bitácora** | Errores y controles registrados |
 
 Arriba de todo, la **cinta de precios en vivo** (MEXC, cada 15 s) y los controles **Iniciar · Pausar · Detener · Revisar vela ahora**, que aplican a los 15 activos. Las **reglas de riesgo** se ven y ajustan en «Evaluación».
@@ -149,17 +149,18 @@ En TE (costo 0.10 % por lado) la regla rindió **−44.3 %** contra **−46 %** 
 Lectura honesta: casi todas las criptos cayeron en su periodo de prueba; el modelo **perdió menos** que quedarse comprado porque a ratos se salió del mercado, y solo XLM ganó en términos absolutos. En BNB, BCH y DOGE el modelo dijo «comprar» todos los días (mismo resultado que comprar y mantener). Detalle por activo en `backend/modelos/<ACTIVO>/metricas.json` y `evidencia/entrenamiento_activos.log`.
 
 ### Agente con LLM · replay BTCUSDT (2026-05-09 → 2026-11-24, 200 ciclos, 0 errores)
-| Estrategia | Patrimonio final | Rendimiento | Máx. drawdown | Operaciones | Win rate | Latencia LLM | Rechazadas |
-|---|---|---|---|---|---|---|---|
-| Agente con LLM | 37,712.75 | −24.57 % | −30.45 % | 0 | — | 35.1 s | 69 |
-| Modelo sin LLM | 38,144.01 | −23.71 % | −29.33 % | 7 | 42.9 % | — | — |
-| Comprar y mantener | 37,712.74 | −24.57 % | −30.45 % | 0 | — | — | — |
+| Estrategia | Rendimiento | Máx. drawdown | Señales | Aciertos | Latencia LLM | Rechazadas |
+|---|---|---|---|---|---|---|
+| Agente con LLM | −24.57 % | −30.45 % | 0 | — | 35.1 s | 69 |
+| Modelo sin LLM | −23.71 % | −29.33 % | 7 | 42.9 % | — | — |
+| Comprar y mantener | −24.57 % | −30.45 % | 0 | — | — | — |
 
-El modelo dio COMPRAR en 188 de 200 días; el LLM compró el primer día y nunca vendió, así que el agente quedó igual a comprar y mantener. El **motor de riesgo** rechazó 69 propuestas de comprar con posición abierta y hubo 0 JSON inválidos. Conclusión: en este periodo **el LLM no aportó valor** (el protocolo no exige que lo mejore); su utilidad es explicar la decisión.
+El modelo dio COMPRAR en 188 de 200 días; el LLM compró el primer día y nunca vendió, así que el agente quedó igual a comprar y mantener. El **motor de riesgo** rechazó 69 propuestas de comprar con una señal ya abierta y hubo 0 JSON inválidos. Conclusión: en este periodo **el LLM no aportó valor** (el protocolo no exige que lo mejore); su utilidad es explicar la decisión.
 
 ## Riesgo, errores y seguridad
 ### Reglas que el LLM no puede saltarse (`backend/config_riesgo.json`)
-- Capital de **50,000 USDT** por cuenta y costo de **0.0 %**; sin apalancamiento ni ventas en corto; exposición máxima **95 %**.
+Estas reglas se aplican a la **simulación interna** con la que se miden los resultados en %; no hay dinero real y el panel no muestra montos.
+- Capital simulado por cuenta (solo sirve de base para calcular %) y costo de **0.0 %**; sin apalancamiento ni ventas en corto; exposición máxima **95 %**.
 - **Pérdida diaria máxima 5 %** → la cuenta pasa a *bloqueado*.
 - **Antigüedad máxima del dato 30 h**.
 - Cantidades redondeadas **hacia abajo** a la precisión del par y **mínimo de MEXC** (1 USDT en BTCUSDT).
@@ -177,7 +178,7 @@ El modelo dio COMPRAR en 188 de 200 días; el LLM compró el primer día y nunca
 | 6 | Saldo insuficiente | rechazo del motor de riesgo (0.50 USDT < mínimo 1 USDT) | `test_E6` |
 | 7 | Evento duplicado | 409, una sola decisión por vela | `test_E7` |
 | 8 | Reinicio del backend | estado, cartera, decisiones y órdenes idénticos; sin duplicar | `test_E8` |
-| 9 | Botón detener | bloquea decisiones y **conserva** la posición; *Liquidar* es aparte | `test_E9` |
+| 9 | Botón detener | bloquea decisiones y **conserva** la señal abierta (no la cierra) | `test_E9` |
 
 ### Seguridad
 - **Sin órdenes reales**: solo endpoints públicos de MEXC. `ClienteMexc.enviar_orden()` lanza `PermissionError` y el backend no arranca si `ORDENES_REALES` no es `false`.
@@ -195,10 +196,12 @@ Documentación interactiva en **http://localhost:8000/docs**. Todas las rutas `/
 | Panel | `GET /api/estado`, `/api/decisiones`, `/api/ordenes`, `/api/patrimonio`, `/api/pnl`, `/api/pnl/resumen`, `/api/errores`, `/api/controles`, `/api/cuentas` |
 | Laboratorio | `GET /api/activos`, `/api/senales`, `/api/precios`, `/api/velas`, `/api/red` · `POST /api/activos/escanear` |
 | Avisos | `GET /api/oportunidades` · `POST /api/avisos/probar` |
-| Control | `POST /api/control/{iniciar\|pausar\|detener\|liquidar}`, `POST /api/ciclo` |
+| Control | `POST /api/control/{iniciar\|pausar\|detener}`, `POST /api/ciclo` |
 | Configuración | `GET/PUT /api/config/riesgo` |
 | Evaluación | `POST /api/replay`, `POST /api/replay/laboratorio`, `GET /api/reporte`, `GET /api/llm/info` |
 | Gateway LLM | `POST /llm/v1/chat` (cabecera `X-API-Key`) |
+
+`/api/patrimonio`, `/api/ordenes` y `POST /api/control/liquidar` siguen existiendo para las pruebas automáticas y la simulación interna (error 9), pero el panel ya no los usa ni muestra montos.
 
 ## Pruebas y evidencia
 `herramientas/correr_pruebas.bat` → **33 pruebas** (pytest) con dobles de MEXC, Ollama y el modelo, sin red:
@@ -237,7 +240,7 @@ vigia-cripto/
 ## Versiones y avances
 | Versión | Fecha | Avance |
 |---|---|---|
-| **1.3** | 26-nov-2026 | **Nuevo nombre: Vigía Cripto** (repositorio `vigia-cripto`), porque el sistema ya no opera: vigila, pronostica y avisa. Lanzador `VigiaCripto.bat`, panel, inicio de sesión y documentación con la nueva marca. **Prueba histórica en lote**: los 15 activos en menos de un minuto. El **LLM ya no recibe montos de dinero** y todas sus cifras van en % (antes leía 0.0024 como «0.0024 %»). Todas las respuestas de la API convierten valores no definidos (NaN) a `null`. El ranking muestra solo historiales con señales cerradas. |
+| **1.3** | 26-nov-2026 | **Nuevo nombre: Vigía Cripto** (repositorio `vigia-cripto`), porque el sistema ya no opera: vigila, pronostica y avisa. Lanzador `VigiaCripto.bat`, panel, inicio de sesión y documentación con la nueva marca. **Prueba histórica en lote**: los 15 activos en menos de un minuto. El **LLM ya no recibe montos de dinero** y todas sus cifras van en % (antes leía 0.0024 como «0.0024 %»). Todas las respuestas de la API convierten valores no definidos (NaN) a `null`. El ranking muestra solo historiales con señales cerradas. README revisado: sin montos de dinero ni botón de liquidar, igual que el panel; presentación ejecutiva de la entrega. |
 | 1.2 | 26-nov-2026 | **Panel sin dinero**: se quitaron dólares, capital, patrimonio, efectivo, posición y el botón de liquidar. «Operaciones y PnL» pasa a **Historial de señales** con resultados en %, aciertos y rendimiento acumulado; el ranking del resumen y el detalle por activo también en %. La simulación interna se conserva para medir y para los controles de riesgo. La prueba histórica sin LLM calcula los pronósticos **en un solo lote** (idéntico a día por día, verificado por prueba automática) y «Calcular señales» reemplaza el cálculo anterior. Corregido: métricas con valores no definidos (NaN) rompían el detalle de algunos activos. |
 | 1.1 | 26-nov-2026 | **Mapa neuronal** («Cómo decide», `/api/red`): activaciones reales capa por capa y memoria de la LSTM día a día. **Generar operaciones de los 15 activos** (`/api/replay/laboratorio`) y tabla de todas las cuentas en «Operaciones y PnL». Inferencia directa `red(Z)` en lugar de `predict()` (~20× más rápida en CPU). |
 | 1.0 | 26-nov-2026 | Diseño «Mesa de research» (claro, legible en proyector, cifras en DIN). **Mapa de señales** de los 15 activos (`/api/senales`, pronóstico sin LLM con la última vela). Ranking de operaciones y PnL (`/api/pnl/resumen`). |
